@@ -1,11 +1,12 @@
-# CSV Delimiter Changer
+# CSV Utility Tool
 
-A simple Python script to change CSV file delimiters by processing files in chunks, making it efficient for large datasets.
+A simple Python utility to work with large CSV files efficiently. Change delimiters, split large files, or both - all while processing in memory-efficient chunks.
 
 ## Features
 
-- Process CSV files in configurable chunks (memory efficient)
-- Change delimiters from any character to any other
+- 🚀 **Change delimiters** - Convert between any delimiter characters (`,`, `;`, `|`, `\t`, etc.)
+- ✂️ **Split large files** - Break down massive CSVs into smaller, manageable parts
+- 💾 **Memory efficient** - Process files of any size using configurable chunks
 
 ## Requirements
 
@@ -23,22 +24,20 @@ pip install -r requirements.txt
 
 ## Usage
 
-### Basic Usage
+### Quick Start Examples
 
 ```bash
-python3 script.py
-```
+# Change delimiter from comma to pipe
+python3 script.py --output-delimiter "|"
 
-This will:
-- Read CSV files from `data/input/` (comma-delimited)
-- Convert them to semicolon-delimited
-- Save to `data/output/`
-- Clean up input files after processing
+# Split large file into 1 million row chunks
+python3 script.py --split-rows 1000000
 
-### Custom Options
+# Change delimiter AND split
+python3 script.py --output-delimiter ";" --split-rows 500000
 
-```bash
-python3 script.py --input-delimiter "," --output-delimiter "|" --chunk-size 5000 --no-clean
+# Custom input delimiter + split
+python3 script.py --input-delimiter ";" --split-rows 100000
 ```
 
 ### Available Arguments
@@ -48,26 +47,7 @@ python3 script.py --input-delimiter "," --output-delimiter "|" --chunk-size 5000
 | `--input-dir` | `data/input` | Directory containing input CSV files |
 | `--output-dir` | `data/output` | Directory for processed files |
 | `--input-delimiter` | `,` | Current delimiter in input files |
-| `--output-delimiter` | `;` | Desired delimiter for output files |
-| `--chunk-size` | `1000` | Number of rows to process at once |
-| `--no-clean` | `False` | Skip cleaning directories before/after processing |
-
-## Examples
-
-### Convert comma to pipe delimiter
-
-```bash
-python3 script.py --output-delimiter "|"
-```
-
-### Convert semicolon to comma with large chunks
-
-```bash
-python3 script.py --input-delimiter ";" --output-delimiter "," --chunk-size 10000
-```
-
-### Process without cleaning directories
-
-```bash
-python3 script.py --no-clean
-```
+| `--output-delimiter` | `None` | Desired delimiter (required for delimiter change) |
+| `--split-rows` | `None` | Split files into parts with N rows each |
+| `--chunk-size` | `1000` | Number of rows to process at once (performance tuning) |
+| `--no-clean` | `False` | Keep input files after processing |
